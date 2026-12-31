@@ -4,7 +4,7 @@
    Cambia un color aquí y cambia en toda la página.
    El color "cafe" se usa con las clases bg-cafe, text-cafe y border-cafe. */
 @theme {
-	--color-cafe: #6f4e37;
+	--color-cafe: #1f6717;
 	--color-noche: #24150d;
 	--color-cereza: #a8201a;
 	--color-hoja: #17603f;
