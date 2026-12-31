@@ -5,7 +5,7 @@ import Pagina from '../layouts/Pagina.astro';
 import Logo from '../components/Logo.astro';
 import Producto from '../components/Producto.astro';
 import BotonWhatsapp from '../components/BotonWhatsapp.astro';
-import foto from '../assets/cafe.jpg';
+import Banner from '../components/Banner.astro';
 
 // Los datos salen de src/data: cafe.yaml y carta.yaml
 const { data: cafe } = await getEntry('cafe', 'cafe');
@@ -20,7 +20,7 @@ const carta = await getCollection('carta');
 				<h1 class="mt-4 text-5xl leading-none font-extrabold tracking-tight sm:text-7xl">{cafe.nombre}</h1>
 				<p class="mt-5 text-2xl text-white/80">{cafe.lema}</p>
 			</div>
-			<Image src={foto} alt="Taza de café pasado sobre una mesa de madera" width={720} class="aspect-4/3 w-full rounded-2xl object-cover md:aspect-square" loading="eager" />
+			<Banner />
 		</div>
 	</header>
 
