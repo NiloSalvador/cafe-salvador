@@ -27,12 +27,14 @@
 			transform: translateY(-8px);
 		}
 	}
+
+	/* Cada foto se ve 4 segundos; la vuelta completa dura 12 */
+	--animate-turno: turno 12s ease-in-out infinite;
+	@keyframes turno {
+		0% { opacity: 0; transform: scale(1); }
+		6%, 33% { opacity: 1; }
+		40%, 100% { opacity: 0; transform: scale(1.08); }
+	}
+
 }
 
-/* Cada foto se ve 4 segundos; la vuelta completa dura 12 */
---animate-turno: turno 12s ease-in-out infinite;
-@keyframes turno {
-	0% { opacity: 0; transform: scale(1); }
-	6%, 33% { opacity: 1; }
-	40%, 100% { opacity: 0; transform: scale(1.08); }
-}
