@@ -1,0 +1,29 @@
+---
+// Tres fotos que se turnan, con un acercamiento lento
+import { Image } from 'astro:assets';
+import foto1 from '../assets/foto1.jpg';
+import foto2 from '../assets/foto2.jpg';
+import foto3 from '../assets/foto3.jpg';
+
+// Cambia lo que dice cada foto por lo que se ve en la tuya
+const fotos = [
+	{ archivo: foto1, dice: 'Taza de café sobre una mesa de madera' },
+	{ archivo: foto2, dice: 'Barra de la cafetería' },
+	{ archivo: foto3, dice: 'Celular junto a un capuchino' },
+];
+---
+
+<div class="group relative aspect-4/3 overflow-hidden rounded-2xl md:aspect-square">
+	{fotos.map((foto, i) => (
+		<Image src={foto.archivo} alt={foto.dice} width={720} loading="eager"
+			class="animate-turno absolute inset-0 size-full object-cover
+				group-has-checked:[animation-play-state:paused] motion-reduce:animate-none"
+			style={`animation-delay: ${i * 4 - 13}s; z-index: ${3 - i}`} />
+	))}
+	<label class="absolute right-3 bottom-3 z-10 cursor-pointer rounded-full
+		bg-noche/80 px-4 py-2 text-base has-focus-visible:outline-2">
+		<input type="checkbox" class="sr-only" />
+		<span class="group-has-checked:hidden">Pausar</span>
+		<span class="hidden group-has-checked:inline">Seguir</span>
+	</label>
+</div>
